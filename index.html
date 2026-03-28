@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Play Against AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" style="font-weight: bold;font-family: monospace;"> Tic Tac Toe</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#game" class="nav-link">Play</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Tic Tac Toe Game</h1>
+            <p>Challenge yourself against an intelligent AI opponent</p>
+            <button class="cta-btn" onclick="document.getElementById('game').scrollIntoView({behavior: 'smooth'})">Start Playing</button>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section id="game" class="game-section">
+        <div class="game-container">
+            <h2>Play Tic Tac Toe</h2>
+            
+            <div class="game-info">
+                <div class="player-stats">
+                    <h3>You: <span id="player-score">0</span></h3>
+                </div>
+                <div class="game-status">
+                    <h3 id="status">Your turn (X)</h3>
+                </div>
+                <div class="ai-stats">
+                    <h3>AI: <span id="ai-score">0</span></h3>
+                </div>
+            </div>
+
+            <div class="game-board" id="game-board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="reset-btn" onclick="resetGame()">New Game</button>
+                <button class="difficulty-btn" onclick="toggleDifficulty()">Difficulty: <span id="difficulty-level">Medium</span></button>
+            </div>
+
+            <div class="difficulty-info">
+                <p><strong>Easy:</strong> AI makes random moves</p>
+                <p><strong>Medium:</strong> AI uses smart strategy</p>
+                <p><strong>Hard:</strong> AI plays optimally (unbeatable)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About This Game</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>How to Play</h3>
+                    <p>You are <strong>X</strong> and the AI is <strong>O</strong>. Click on any empty cell to make your move. The first player to get three in a row (horizontally, vertically, or diagonally) wins the game.</p>
+                    
+                    <h3>AI Difficulty Levels</h3>
+                    <ul>
+                        <li><strong>Easy:</strong> Perfect for beginners. The AI makes mostly random moves.</li>
+                        <li><strong>Medium:</strong> A balanced challenge. The AI will try to block your wins and create opportunities.</li>
+                        <li><strong>Hard:</strong> Nearly impossible to beat! The AI uses the Minimax algorithm for optimal play.</li>
+                    </ul>
+
+                    <h3>Game Features</h3>
+                    <ul>
+                        <li>✨ Dark and Light mode support</li>
+                        <li>📱 Fully responsive design</li>
+                        <li>🤖 Smart AI opponent</li>
+                        <li>📊 Score tracking</li>
+                        <li>⚙️ Adjustable difficulty</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <div class="feature-box">
+                        <p>🎯 Test your strategy skills</p>
+                        <p>🧠 Learn AI game logic</p>
+                        <p>🏆 Beat the AI and become champion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <form class="contact-form" id="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+            <p class="form-message" id="form-message"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Tic Tac Toe Game. All rights reserved.</p>
+            
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
